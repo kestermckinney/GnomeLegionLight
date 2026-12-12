@@ -56,12 +56,22 @@ Do not install the Flatpak and the native install (below) at the same time.
 ### Keyboard access (host udev rule)
 
 A Flatpak cannot install udev rules. The sandbox reaches `/dev/hidraw*` through
-`--device=all`, but the host must still let your session open the keyboard:
+`--device=all`, and the host rule grants your active desktop session access to
+the keyboard. Install it once from the repository root:
 
 ```bash
 sudo install -m644 packaging/70-legionlight.rules /etc/udev/rules.d/
-sudo udevadm control --reload && sudo udevadm trigger
+sudo udevadm control --reload-rules
+sudo udevadm trigger --action=add --subsystem-match=hidraw --settle
 ```
+
+The rule stays in `/etc/udev/rules.d/` across normal Fedora and Flatpak updates.
+The trigger applies it now, and Fedora applies it automatically on future boots.
+
+If Legion Light reports `no /dev/hidraw node matches 048d:c615`, check that
+`/etc/udev/rules.d/70-legionlight.rules` exists. If it does, rerun the reload and
+trigger commands above, then try switching lighting profiles from your active
+desktop session. If the rule is missing, run all three commands.
 
 The rule is also inside the installed Flatpak at
 `~/.local/share/flatpak/app/io.gitlab.kestermckinney.GnomeLegionLight/current/active/files/share/gnome-legion-light/70-legionlight.rules`.
