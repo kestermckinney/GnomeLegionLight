@@ -1,5 +1,10 @@
 # Legion Light for GNOME
 
+[![Latest release](https://img.shields.io/github/v/release/kestermckinney/GnomeLegionLight?style=flat-square)](https://github.com/kestermckinney/GnomeLegionLight/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/kestermckinney/GnomeLegionLight/total?style=flat-square)](https://github.com/kestermckinney/GnomeLegionLight/releases)
+[![License](https://img.shields.io/github/license/kestermckinney/GnomeLegionLight?style=flat-square)](LICENSE)
+[![Flatpak](https://img.shields.io/github/actions/workflow/status/kestermckinney/GnomeLegionLight/flatpak.yml?branch=main&style=flat-square&label=Flatpak)](https://github.com/kestermckinney/GnomeLegionLight/actions/workflows/flatpak.yml)
+
 Keyboard lighting for the Lenovo Legion (one-zone RGB, USB `048d:c615`) as a native
 GNOME experience, with no desktop-app window involved:
 
